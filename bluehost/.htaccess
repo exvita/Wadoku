@@ -1,0 +1,34 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Route backend API endpoints to PHP handlers
+  RewriteRule ^api/health/?$ api/health.php [L,QSA]
+  RewriteRule ^api/test-api/?$ api/test-api.php [L,QSA]
+  RewriteRule ^api/analyze/?$ api/analyze.php [L,QSA]
+  RewriteRule ^api/fetch-url/?$ api/fetch-url.php [L,QSA]
+
+  # Block direct access to secret config files
+  RewriteRule ^api/config(\.example)?\.php$ - [F,L]
+
+  # Serve existing files/directories directly
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # SPA fallback for client routes
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+<FilesMatch "^(config\.php|config\.example\.php|\.env)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>

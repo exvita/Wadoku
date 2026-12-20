@@ -1,0 +1,6 @@
+{
+  "name": "和文精读社｜和読ラボ",
+  "description": "中日对照日语新闻精读与 JLPT 6 大题型双题库学习平台，支持手机端、电脑端阅读与 A4 打印，通过后端代理安全调用 AI 分析引擎。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
