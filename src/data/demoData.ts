@@ -23,19 +23,19 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong><ruby>地形<rt>ちけい</rt></ruby>・<ruby>気候<rt>きこう</rt></ruby>：</strong><ruby>海<rt>うみ</rt></ruby>がない<ruby>内陸県<rt>ないりくけん</rt></ruby>です。<ruby>北部<rt>ほくぶ</rt></ruby>には、3<ruby>千<rt>ぜん</rt></ruby>メートル<ruby>級<rt>きゅう</rt></ruby>の<ruby>飛騨山脈<rt>ひださんみゃく</rt></ruby>をはじめとした、<ruby>標高<rt>ひょうこう</rt></ruby>の<ruby>高<rt>たか</rt></ruby>い<ruby>山々<rt>やまやま</rt></ruby>があります。<ruby>山脈<rt>さんみゃく</rt></ruby>が<ruby>連<rt>つら</rt></ruby>なる<ruby>北部<rt>ほくぶ</rt></ruby>では<ruby>冬<rt>ふゆ</rt></ruby>に<ruby>雪<rt>ゆき</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く<ruby>降<rt>ふ</rt></ruby>ります。<ruby>濃尾平野<rt>のうびへいや</rt></ruby>の<ruby>広<rt>ひろ</rt></ruby>がる<ruby>南部<rt>なんぶ</rt></ruby>では<ruby>夏<rt>なつ</rt></ruby>はとても<ruby>暑<rt>あつ</rt></ruby>くなり、40<ruby>度以上<rt>どいじょう</rt></ruby>を<ruby>記録<rt>きろく</rt></ruby>する<ruby>日<rt>ひ</rt></ruby>もたびたびあります。',
-          cn: '是不临海的内陆县。北部有以 3000 米级飞驒山脉为首的高山，冬季多雪；浓尾平原广布的南部夏季酷热，屡屡记录到 40 度以上高温。',
+          cn: '<strong>地形・气候：</strong>是不临海的内陆县。北部有以 3000 米级的飞驒山脉为首的海拔很高的群山。在山脉连绵的北部，冬天会下很多雪。在浓尾平原广布的南部，夏天会非常炎热，记录到 40 度以上高温的日子也屡见不鲜。',
         },
         {
           jp: '<strong><ruby>名所<rt>めいしょ</rt></ruby>・<ruby>下呂温泉<rt>げろおんせん</rt></ruby>：</strong><ruby>県<rt>けん</rt></ruby>の<ruby>北部<rt>ほくぶ</rt></ruby>にあり、<ruby>山<rt>やま</rt></ruby>に<ruby>囲<rt>かこ</rt></ruby>まれている<ruby>温泉<rt>おんせん</rt></ruby>です。<ruby>室町時代<rt>むろまちじだい</rt></ruby>から、<ruby>有馬温泉<rt>ありまおんせん</rt></ruby>や<ruby>草津温泉<rt>くさつおんせん</rt></ruby>とともに「<ruby>日本三名泉<rt>にほんさんめいせん</rt></ruby>」といわれます。<ruby>湯ヶ峰<rt>ゆがみね</rt></ruby>の<ruby>山頂付近<rt>さんちょうふきん</rt></ruby>に<ruby>温泉<rt>おんせん</rt></ruby>がわき<ruby>出<rt>で</rt></ruby>たのがはじまりとされています。',
-          cn: '位于县北部群山环抱之中，自室町时代起与有马、草津并称“日本三名泉”，据传起源于汤峰山顶附近涌出的温泉。',
+          cn: '<strong>名胜・下吕温泉：</strong>位于县北部，是一处群山环抱的温泉。自室町时代起，与有马温泉、草津温泉并称为“日本三名泉”。据传，汤峰山顶附近涌出温泉便是它的起源。',
         },
         {
           jp: '<strong><ruby>産業<rt>さんぎょう</rt></ruby>・<ruby>人物<rt>じんぶつ</rt></ruby>・<ruby>名物<rt>めいぶつ</rt></ruby>：</strong><ruby>飛騨牛<rt>ひだぎゅう</rt></ruby>は<ruby>国内外<rt>こくないがい</rt></ruby>で<ruby>高<rt>たか</rt></ruby>い<ruby>評価<rt>ひょうか</rt></ruby>を<ruby>得<rt>え</rt></ruby>る。<ruby>栗<rt>くり</rt></ruby>は<ruby>上位<rt>じょうい</rt></ruby>の<ruby>生産量<rt>せいさんりょう</rt></ruby>をほこり、「<ruby>利平<rt>りへい</rt></ruby>ぐり」が<ruby>有名<rt>ゆうめい</rt></ruby>。<ruby>包丁<rt>ほうちょう</rt></ruby>をはじめ<ruby>刃物<rt>はもの</rt></ruby>の<ruby>生産量<rt>せいさんりょう</rt></ruby>が<ruby>日本一<rt>にほんいち</rt></ruby>（100をこえるメーカー）。<ruby>杉原千畝<rt>すぎはらちうね</rt></ruby>はリトアニアでユダヤ<ruby>人<rt>じん</rt></ruby>にビザを<ruby>出<rt>だ</rt></ruby>し<ruby>亡命<rt>ぼうめい</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けました。<ruby>鶏<rt>けい</rt></ruby>ちゃんは<ruby>鶏肉<rt>とりにく</rt></ruby>と<ruby>野菜<rt>やさい</rt></ruby>にたれをからめいためた<ruby>料理<rt>りょうり</rt></ruby>で、<ruby>地域<rt>ちいき</rt></ruby>によって<ruby>味<rt>あじ</rt></ruby>つけはさまざまです。',
-          cn: '飞驒牛享誉海内外；板栗产量居前以“利平栗”闻名；以菜刀为首的刀具产量日本第一（超百家厂商）。外交官杉原千亩二战时向犹太人签发签证助其避难。地方名吃“鸡酱烧”因地区和家庭口味各异。',
+          cn: '<strong>产业・人物・名吃：</strong>飞驒牛在国内外享有很高评价。板栗产量位居前列并引以为豪，其中“利平栗”很有名。以菜刀为首的刀具产量居日本第一（拥有超过 100 家厂商）。杉原千亩在立陶宛向犹太人签发签证，帮助他们流亡避难。名吃“鸡酱烧”是将鸡肉和蔬菜裹上酱汁翻炒而成的料理，因地区不同调味各异。',
         },
         {
           jp: '<strong><ruby>朝小<rt>あさしょう</rt></ruby>リポーター：</strong><ruby>白川郷<rt>しらかわごう</rt></ruby>の<ruby>合掌造<rt>がっしょうづく</rt></ruby>りは<ruby>近<rt>ちか</rt></ruby>くで<ruby>見<rt>み</rt></ruby>るとどっしりしていて<ruby>迫力<rt>はくりょく</rt></ruby>があり、<ruby>展望台<rt>てんぼうだい</rt></ruby>から<ruby>見<rt>み</rt></ruby>ると<ruby>自然<rt>しぜん</rt></ruby>との<ruby>調和<rt>ちょうわ</rt></ruby>がきれいです。ぜひ<ruby>見<rt>み</rt></ruby>てほしい<ruby>景色<rt>けしき</rt></ruby>です。',
-          cn: '小记者推荐白川乡合掌造民居，近看厚重稳固很有气势，从展望台俯瞰与周围自然十分和谐。',
+          cn: '<strong>朝小记者：</strong>白川乡的合掌造民居近看显得厚重稳固、很有气势，从展望台望去，与周围自然的和谐景致十分美丽。这是一处很希望大家去看看的景色。',
         },
       ],
       vocab: [
@@ -96,11 +96,11 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong>クマ<ruby>対策<rt>たいさく</rt></ruby>：</strong>クマによる<ruby>被害<rt>ひがい</rt></ruby>を<ruby>受<rt>う</rt></ruby>け、<ruby>岐阜県<rt>ぎふけん</rt></ruby>は11<ruby>月<rt>がつ</rt></ruby>、ドローンを<ruby>使<rt>つか</rt></ruby>ってツキノワグマを<ruby>追<rt>お</rt></ruby>いはらう<ruby>対策<rt>たいさく</rt></ruby>に<ruby>乗<rt>の</rt></ruby>り<ruby>出<rt>だ</rt></ruby>しました。犬の鳴き声などを出すスピーカーがついています。（4コマ：「おみやげは『さるぼぼ』に…」「じゃなくてサル！」）',
-          cn: '受熊害影响，岐阜县 11 月起用装有狗叫声扬声器的无人机驱赶黑熊。（四格：“伴手礼买猴宝宝！”“不对，是真猴子！”）',
+          cn: '<strong>驱熊对策：</strong>受熊害影响，岐阜县于 11 月着手实施使用无人机驱赶亚洲黑熊的措施。无人机上装有能发出狗叫声等声音的扬声器。（四格漫画：“伴手礼就选‘猴宝宝’吧……”“不对，是真猴子！”）',
         },
         {
           jp: '<strong><ruby>天声<rt>てんせい</rt></ruby>こども<ruby>語<rt>ご</rt></ruby>：</strong><ruby>歌舞伎<rt>かぶき</rt></ruby>がテーマの<ruby>映画<rt>えいが</rt></ruby>『<ruby>国宝<rt>こくほう</rt></ruby>』がヒットしました。12<ruby>月<rt>がつ</rt></ruby>14<ruby>日<rt>にち</rt></ruby>は「<ruby>忠臣蔵<rt>ちゅうしんぐら</rt></ruby>」の<ruby>赤穂浪士<rt>あこうろうし</rt></ruby>の<ruby>討<rt>う</rt></ruby>ち<ruby>入<rt>い</rt></ruby>りがあった<ruby>日<rt>ひ</rt></ruby>です。<ruby>殿様<rt>とのさま</rt></ruby>は<ruby>切腹<rt>せっぷく</rt></ruby>を<ruby>命<rt>めい</rt></ruby>じられ、47<ruby>人<rt>にん</rt></ruby>の<ruby>家来<rt>けらい</rt></ruby>は<ruby>大石内蔵助<rt>おおいしくらのすけ</rt></ruby>を<ruby>中心<rt>ちゅうしん</rt></ruby>に、ふだんは<ruby>遊<rt>あそ</rt></ruby>んでいるように<ruby>見<rt>み</rt></ruby>せかけて1<ruby>年以上<rt>ねんいじょう</rt></ruby><ruby>仕返<rt>しかえ</rt></ruby>しの<ruby>準備<rt>じゅんび</rt></ruby>をし、<ruby>雪<rt>ゆき</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>に<ruby>無念<rt>むねん</rt></ruby>をはらしました。<ruby>当時<rt>とうじ</rt></ruby>は<ruby>幕府<rt>ばくふ</rt></ruby>を<ruby>批判<rt>ひはん</rt></ruby>できないので<ruby>芝居<rt>しばい</rt></ruby>にした、<ruby>庶民<rt>しょみん</rt></ruby>の<ruby>知恵<rt>ちえ</rt></ruby>といえそうです。',
-          cn: '12 月 14 日是《忠臣藏》赤穗 47 浪士雪夜突袭复仇之日。家臣们假装游手好闲暗中筹备一年多，终一雪前耻。因当时禁批幕府而借戏剧上演，可谓庶民智慧。',
+          cn: '<strong>天声儿童语：</strong>以歌舞伎为主题的电影《国宝》大受欢迎。12 月 14 日是《忠臣藏》中赤穗浪士突袭复仇的日子。藩主被命令切腹后，47 名家臣以大石内藏助为中心，平时假装游手好闲，暗中筹备了一年以上的复仇计划，最终在雪夜一雪前耻。因为当时不能批评幕府，所以将其编成戏剧上演，这可以说是庶民的智慧。',
         },
       ],
       vocab: [
@@ -150,15 +150,15 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong><ruby>観測船<rt>かんそくせん</rt></ruby>「しらせ」：</strong>67<ruby>次南極地域観測隊<rt>じなんきょくちいきかんそくたい</rt></ruby>63<ruby>人<rt>にん</rt></ruby>を<ruby>乗<rt>の</rt></ruby>せ12<ruby>月<rt>がつ</rt></ruby>8<ruby>日<rt>にち</rt></ruby>オーストラリアを<ruby>出港<rt>しゅっこう</rt></ruby>。まぶしい<ruby>日差<rt>ひざ</rt></ruby>しに<ruby>照<rt>て</rt></ruby>らされながら<ruby>別<rt>わか</rt></ruby>れを<ruby>告<rt>つ</rt></ruby>げ、トッテン<ruby>氷河<rt>ひょうが</rt></ruby>の<ruby>沖<rt>おき</rt></ruby>をめざします。<ruby>昭和基地<rt>しょうわきち</rt></ruby>への<ruby>到着<rt>とうちゃく</rt></ruby>は<ruby>年明<rt>としあ</rt></ruby>けになる<ruby>見込<rt>みこ</rt></ruby>みです。',
-          cn: '搭载 63 名队员的“白濑号”12 月 8 日从澳洲起航，迎着夏日阳光告别亲友前往托滕冰川外海调查融冰，预计新年后抵达昭和基地。',
+          cn: '<strong>观测船“白濑号”：</strong>搭载第 67 次南极地域观测队 63 名队员，于 12 月 8 日从澳大利亚出港。队员们在耀眼阳光的照射下道别，驶向托滕冰川外海。预计将于新年后抵达昭和基地。',
         },
         {
           jp: '<strong>W<ruby>杯<rt>はい</rt></ruby>・サンタ・<ruby>貨物新幹線<rt>かもつしんかんせん</rt></ruby>：</strong>2026<ruby>年<rt>ねん</rt></ruby>W<ruby>杯<rt>はい</rt></ruby>で<ruby>日本<rt>にほん</rt></ruby>（18<ruby>位<rt>い</rt></ruby>）はF<ruby>組<rt>ぐみ</rt></ruby>（オランダ・チュニジア・<ruby>欧州<rt>おうしゅう</rt></ruby>プレーオフB<ruby>組<rt>ぐみ</rt></ruby>と<ruby>対戦<rt>たいせん</rt></ruby>）、8<ruby>大会連続<rt>たいかいれんぞく</rt></ruby>・8<ruby>度目<rt>どめ</rt></ruby>の<ruby>出場<rt>しゅつじょう</rt></ruby>。<ruby>大阪<rt>おおさか</rt></ruby>のサンタパレードは<ruby>参加費<rt>さんかひ</rt></ruby>をプレゼント<ruby>代<rt>だい</rt></ruby>にあて<ruby>計<rt>けい</rt></ruby>10<ruby>病院<rt>びょういん</rt></ruby>へ。JR<ruby>東日本<rt>ひがしにほん</rt></ruby>はE3<ruby>系<rt>けい</rt></ruby>の全394<ruby>席<rt>せき</rt></ruby>を<ruby>取<rt>と</rt></ruby>り<ruby>外<rt>はず</rt></ruby>し、<ruby>荷<rt>に</rt></ruby>くずれを<ruby>防<rt>ふせ</rt></ruby>ぐベルトを<ruby>付<rt>つ</rt></ruby>けた<ruby>貨物専用新幹線<rt>かもつせんようしんかんせん</rt></ruby>を来年3月走らせます。',
-          cn: '日本队世界杯分入 F 组（连续第 8 届参赛）。大阪圣诞跑将报名费购礼物送至共 10 家医院。JR 东日本明年 3 月开行拆掉 394 席的 E3 系货运新干线。',
+          cn: '<strong>世界杯・圣诞游行・货运新干线：</strong>2026 年世界杯上，日本队（排名第 18 位）分入 F 组（将与荷兰、突尼斯、欧洲区附加赛 B 组球队对阵），实现连续第 8 届、累计第 8 次参赛。大阪圣诞游行将参加费拨作礼物经费，送往总计 10 家医院。JR 东日本将拆除 E3 系的全部 394 个座椅，装上防止货物倒塌的固定带，计划于明年 3 月开行货运专用新干线。',
         },
         {
           jp: '<strong><ruby>整理記者<rt>せいりきしゃ</rt></ruby>という<ruby>仕事<rt>しごと</rt></ruby>：</strong><ruby>見出<rt>みだ</rt></ruby>しをつける<ruby>仕事<rt>しごと</rt></ruby>は「<ruby>整理記者<rt>せいりきしゃ</rt></ruby>」が<ruby>担<rt>にな</rt></ruby>っています。「<ruby>正<rt>ただ</rt></ruby>しく・<ruby>簡潔<rt>かんけつ</rt></ruby>に・わかりやすく」<ruby>伝<rt>つた</rt></ruby>えるため、1<ruby>人目<rt>にんめ</rt></ruby>の<ruby>読者<rt>どくしゃ</rt></ruby>として<ruby>記事<rt>きじ</rt></ruby>を<ruby>練<rt>ね</rt></ruby>り<ruby>直<rt>なお</rt></ruby>すきっかけになることもあります。',
-          cn: '整理记者（编辑）负责拟标题与排版，作为记者的“第一位读者”，有时会促使记者重新打磨稿件。',
+          cn: '<strong>“整理记者”这份工作：</strong>拟定新闻标题的工作由“整理记者”承担。为了“准确、简洁、易懂”地传达内容，他们作为“第一位读者”，有时也会成为促使记者重新推敲打磨稿件的契机。',
         },
       ],
       vocab: [
@@ -217,23 +217,23 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong>① 豪SNS制限：</strong>16<ruby>歳未満<rt>さいみまん</rt></ruby>のSNS<ruby>利用<rt>りよう</rt></ruby>を<ruby>制限<rt>せいげん</rt></ruby>する<ruby>法律<rt>ほうりつ</rt></ruby>が12<ruby>月<rt>がつ</rt></ruby>10<ruby>日<rt>にち</rt></ruby><ruby>施行<rt>しこう</rt></ruby>。<ruby>違反<rt>いはん</rt></ruby>した<ruby>場合<rt>ばあい</rt></ruby>、<ruby>企業側<rt>きぎょうがわ</rt></ruby>に<ruby>最大<rt>さいだい</rt></ruby>で<ruby>約<rt>やく</rt></ruby>50<ruby>億円<rt>おくえん</rt></ruby>の<ruby>罰金<rt>ばっきん</rt></ruby>が<ruby>科<rt>か</rt></ruby>されます。',
-          cn: '① 澳洲全球首部限制 16 岁以下使用 SNS 法律生效，违规企业最高罚约 50 亿日元。',
+          cn: '<strong>① 澳洲限制 SNS：</strong>限制 16 岁以下青少年使用 SNS 的法律于 12 月 10 日正式生效。如果违反规定，企业一方最高将被处以约 50 亿日元的罚款。',
         },
         {
           jp: '<strong>② <ruby>青森<rt>あおもり</rt></ruby><ruby>地震<rt>じしん</rt></ruby>：</strong>12<ruby>月<rt>がつ</rt></ruby>8<ruby>日<rt>にち</rt></ruby><ruby>青森県東方沖<rt>あおもりけんとうほうおき</rt></ruby>を<ruby>震源<rt>しんげん</rt></ruby>とする<ruby>地震<rt>じしん</rt></ruby>で<ruby>八戸市<rt>はちのへし</rt></ruby>で<ruby>震度<rt>しんど</rt></ruby>6<ruby>強<rt>きょう</rt></ruby>。けが<ruby>人<rt>にん</rt></ruby>は<ruby>少<rt>すく</rt></ruby>なくとも41<ruby>人<rt>にん</rt></ruby>にのぼりました。12<ruby>日<rt>にち</rt></ruby>にも<ruby>震度<rt>しんど</rt></ruby>4を<ruby>観測<rt>かんそく</rt></ruby>。',
-          cn: '② 青森以东海域地震八户市震度 6 强，至少 41 人受伤；12 日再测得震度 4。',
+          cn: '<strong>② 青森地震：</strong>12 月 8 日发生震源位于青森县以东海域的地震，八户市测得震度 6 强。受伤人数累计至少达到 41 人。12 日也观测到了震度 4 的余震。',
         },
         {
           jp: '<strong>③ <ruby>秋田<rt>あきた</rt></ruby><ruby>脱線<rt>だっせん</rt></ruby>：</strong>12<ruby>日<rt>にち</rt></ruby>、<ruby>秋田内陸縦貫鉄道<rt>あきたないりくじゅうかんてつどう</rt></ruby><ruby>萱草駅付近<rt>かやくさえきふきん</rt></ruby>で<ruby>快速列車<rt>かいそくれっしゃ</rt></ruby>がたおれた<ruby>木<rt>き</rt></ruby>にぶつかり約5メートル下に<ruby>転落<rt>てんらく</rt></ruby>したとみられます。<ruby>運転士<rt>うんてんし</rt></ruby>と<ruby>連絡<rt>れんらく</rt></ruby>をとれなかったことから<ruby>事故<rt>じこ</rt></ruby>とわかりました。',
-          cn: '③ 秋田单节列车撞倒树脱轨坠落约 5 米，司机颈部等处受伤，因失联判明事故。',
+          cn: '<strong>③ 秋田脱轨：</strong>12 日，在秋田内陆纵贯铁道萱草站附近，一列快速列车据推测撞上了倒下的树木，并坠落至约 5 米下方。由于无法联系上司机，由此发现了这起事故。',
         },
         {
           jp: '<strong>④ <ruby>今年<rt>ことし</rt></ruby>の<ruby>漢字<rt>かんじ</rt></ruby>：</strong><ruby>世相<rt>せそう</rt></ruby>をうつす漢字は「<ruby>熊<rt>くま</rt></ruby>」（2<ruby>万<rt>まん</rt></ruby>3346<ruby>票<rt>ぴょう</rt></ruby>）。<ruby>熊<rt>くま</rt></ruby>の<ruby>出没<rt>しゅつぼつ</rt></ruby>やパンダ4<ruby>頭<rt>とう</rt></ruby>の<ruby>返還<rt>へんかん</rt></ruby>が<ruby>理由<rt>りゆう</rt></ruby>。2<ruby>位<rt>い</rt></ruby>「<ruby>米<rt>こめ</rt></ruby>」、3<ruby>位<rt>い</rt></ruby>「<ruby>高<rt>たか</rt></ruby>」。',
-          cn: '④ 年度汉字为“熊”，二三位为“米（大米，读こめ）”“高”。',
+          cn: '<strong>④ 年度汉字：</strong>反映今年社会面貌的汉字是“熊”（获 2 万 3346 票）。原因是熊的频繁出没以及 4 只大熊猫归还。第 2 名是“米（大米，读 こめ）”，第 3 名是“高”。',
         },
         {
           jp: '<strong>⑤〜⑧ その他：</strong>⑤ <ruby>真珠湾攻撃<rt>しんじゅわんこうげき</rt></ruby>84<ruby>年<rt>ねん</rt></ruby>、<ruby>亡<rt>な</rt></ruby>くなった<ruby>人<rt>ひと</rt></ruby>をしのぶ<ruby>式典<rt>しきてん</rt></ruby>に<ruby>元米兵<rt>もとべいへい</rt></ruby>は<ruby>初<rt>はじ</rt></ruby>めて<ruby>一人<rt>ひとり</rt></ruby>も<ruby>参加<rt>さんか</rt></ruby>できず。⑥ <ruby>中国軍機<rt>ちゅうごくぐんき</rt></ruby>によるレーダー<ruby>照射<rt>しょうしゃ</rt></ruby>を<ruby>防衛大臣<rt>ぼうえいだいじん</rt></ruby>が<ruby>公表<rt>こうひょう</rt></ruby>し<ruby>抗議<rt>こうぎ</rt></ruby>、<ruby>中国<rt>ちゅうごく</rt></ruby>は<ruby>否定<rt>ひてい</rt></ruby>し<ruby>日本<rt>にほん</rt></ruby>を<ruby>非難<rt>ひなん</rt></ruby>。⑦ 2025<ruby>年<rt>ねん</rt></ruby>の<ruby>名前<rt>なまえ</rt></ruby>1<ruby>位<rt>い</rt></ruby>は「<ruby>湊<rt>みなと</rt></ruby>」「<ruby>翠<rt>すい</rt></ruby>」。⑧ <ruby>群馬<rt>ぐんま</rt></ruby>の<ruby>古墳<rt>こふん</rt></ruby>から<ruby>誉田丸山古墳<rt>こんだまるやまこふん</rt></ruby><ruby>国宝<rt>こくほう</rt></ruby><ruby>鞍金具<rt>くらかなぐ</rt></ruby>と同文様の<ruby>金具<rt>かなぐ</rt></ruby>（たて約9×横約26cm、<ruby>頸甲<rt>けいこう</rt></ruby>か）が<ruby>出土<rt>しゅつど</rt></ruby>。',
-          cn: '⑤ 珍珠港 84 周年首次无老兵出席。⑥ 防卫省公布中国战机雷达照射并抗议，中方否认并反指日机闯入训练区。⑦ 名字榜“湊”“翠”夺冠。⑧ 群马古坟出土约 9×26cm 龙纹金具，疑为护颈武具“颈甲”。',
+          cn: '<strong>⑤〜⑧ 其他：</strong>⑤ 珍珠港事件 84 周年，在缅怀逝者的纪念仪式上，首次没有一位前美军老兵能够参加。⑥ 日本防卫大臣公布中国军机进行雷达照射并提出抗议，中方予以否认并谴责日本。⑦ 2025 年新生儿名字第 1 名分别是“湊”和“翠”。⑧ 群马县古坟出土了与誉田丸山古坟国宝马鞍金具纹样相同的金具（纵约 9×横约 26cm，疑为护颈武具“颈甲”）。',
         },
       ],
       vocab: [
@@ -294,11 +294,11 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong><ruby>導語<rt>どうご</rt></ruby>・<ruby>用語<rt>ようご</rt></ruby>：</strong><ruby>製品<rt>せいひん</rt></ruby>が<ruby>買<rt>か</rt></ruby>った<ruby>人<rt>ひと</rt></ruby>に<ruby>届<rt>とど</rt></ruby>くまでには<ruby>配送<rt>はいそう</rt></ruby>センターを<ruby>通<rt>とお</rt></ruby>り、<ruby>在庫<rt>ざいこ</rt></ruby>から<ruby>選<rt>えら</rt></ruby>び<ruby>取<rt>と</rt></ruby>って<ruby>梱包<rt>こんぽう</rt></ruby>する。ロジスティクスの<ruby>目的<rt>もくてき</rt></ruby>は<ruby>安<rt>やす</rt></ruby>く<ruby>早<rt>はや</rt></ruby>く<ruby>届<rt>とど</rt></ruby>けられるように<ruby>準備<rt>じゅんび</rt></ruby>しておくこと。<ruby>無人搬送車<rt>むじんはんそうしゃ</rt></ruby>（AGV）は<ruby>道順<rt>みちじゅん</rt></ruby>を<ruby>感知<rt>かんち</rt></ruby>して<ruby>障害物<rt>しょうがいぶつ</rt></ruby>を<ruby>避<rt>さ</rt></ruby>ける。（<ruby>米国<rt>べいこく</rt></ruby>MQY1＝サッカー<ruby>場<rt>じょう</rt></ruby>48<ruby>面分<rt>めんぶん</rt></ruby>、全欧パレット1<ruby>日<rt>にち</rt></ruby>30<ruby>億枚<rt>おくまい</rt></ruby>）',
-          cn: '商品从厂商入库保管后，经拣选打包送达顾客。物流旨在低成本快速送达；AGV 机器人感知路径自动避障。美国 MQY1 仓库相当于 48 个足球场，全欧洲日用托盘 30 亿个。',
+          cn: '<strong>导语・术语：</strong>商品在送到购买者手中之前，会经过配送中心，从库存中挑选出来并打包。物流的目的，是提前做好准备以便能够便宜又快速地送达。无人搬运车（AGV）能感知路线并避开障碍物。（美国 MQY1 仓库面积相当于 48 个足球场，全欧洲每日使用托盘 30 亿枚。）',
         },
         {
           jp: '<strong>①〜⑨<ruby>流<rt>なが</rt></ruby>れ：</strong>①<ruby>連結式<rt>れんけつしき</rt></ruby>トラック<ruby>荷下<rt>にお</rt></ruby>ろし → ②フォークリフトでスチールラックへ → ③シザーリフトでピッキング → ④ハンドリフトで<ruby>少量運搬<rt>しょうりょううんぱん</rt></ruby> → ⑤<ruby>電動<rt>でんどう</rt></ruby>ベルトコンベヤーで<ruby>移動<rt>いどう</rt></ruby> → ⑥<ruby>梱包<rt>こんぽう</rt></ruby> → ⑦<ruby>重<rt>おも</rt></ruby>さで<ruby>分類<rt>ぶんるい</rt></ruby> → ⑧スキャナーで<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>りデータベース<ruby>登録<rt>とうろく</rt></ruby> → ⑨トラックに<ruby>積<rt>つ</rt></ruby>みこみ<ruby>発送<rt>はっそう</rt></ruby>。',
-          cn: '①卡车卸货 → ②叉车上架 → ③升降台拣货 → ④手动搬运 → ⑤传送带移送 → ⑥装箱打包 → ⑦称重分类 → ⑧扫码录入数据库 → ⑨装车发运。',
+          cn: '<strong>①〜⑨ 流程：</strong>① 铰接式卡车卸货 → ② 用叉车移至钢制货架 → ③ 用剪叉式升降台拣货 → ④ 用手动搬运车小批量搬运 → ⑤ 用电动皮带传送带移动 → ⑥ 装箱打包 → ⑦ 按重量分类 → ⑧ 用扫描仪读取并录入数据库 → ⑨ 装上卡车发货。',
         },
       ],
       vocab: [
@@ -347,11 +347,11 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong><ruby>教科学習<rt>きょうかがくしゅう</rt></ruby>：</strong><ruby>算数<rt>さんすう</rt></ruby>は「<ruby>割合<rt>わりあい</rt></ruby>」「<ruby>速<rt>はや</rt></ruby>さ」の<ruby>図<rt>ず</rt></ruby>を<ruby>描<rt>か</rt></ruby>き、<ruby>理科<rt>りか</rt></ruby>は<ruby>原理<rt>げんり</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>。<ruby>国語<rt>こくご</rt></ruby>は<ruby>語彙<rt>ごい</rt></ruby>をひと<ruby>手間加<rt>てまくわ</rt></ruby>えて<ruby>覚<rt>おぼ</rt></ruby>え、<ruby>社会<rt>しゃかい</rt></ruby>は<ruby>白地図<rt>はくちず</rt></ruby>と<ruby>時代背景<rt>じだいはいけい</rt></ruby>を<ruby>整理<rt>せいり</rt></ruby>。',
-          cn: '数学画图理清比率与速度；理科回归原理；语文背词多花心思（ひと手間加える）；社会练空白地图并串联时代背景。',
+          cn: '<strong>各科学习：</strong>数学画好“比率”与“速度”的图示，理科确认基本原理。语文背词汇要多花点心思（多一道工夫），社会则要配合空白地图来梳理时代背景。',
         },
         {
           jp: '<strong><ruby>教務<rt>きょうむ</rt></ruby>の<ruby>現場<rt>げんば</rt></ruby>から：</strong><ruby>病<rt>やまい</rt></ruby>に<ruby>伏<rt>ふ</rt></ruby>せた<ruby>高杉晋作<rt>たかすぎしんさく</rt></ruby>が<ruby>死期<rt>しき</rt></ruby>を<ruby>悟<rt>さと</rt></ruby>り<ruby>詠<rt>よ</rt></ruby>んだ<ruby>辞世<rt>じせい</rt></ruby>の<ruby>句<rt>く</rt></ruby>「おもしろき こともなき世を おもしろく」。<ruby>勉強<rt>べんきょう</rt></ruby>＝<ruby>嫌<rt>いや</rt></ruby>なものと<ruby>刷<rt>す</rt></ruby>り<ruby>込<rt>こ</rt></ruby>まれず、<ruby>少<rt>すこ</rt></ruby>しでもお<ruby>役<rt>やく</rt></ruby>に<ruby>立<rt>た</rt></ruby>てればと<ruby>願<rt>ねが</rt></ruby>う。<ruby>時代<rt>じだい</rt></ruby>は<ruby>変<rt>か</rt></ruby>われど<ruby>全て<rt>すべて</rt></ruby>は<ruby>考<rt>かんが</rt></ruby>え<ruby>方次第<rt>かたしだい</rt></ruby>。<ruby>野村望東尼<rt>のむらもとに</rt></ruby>が<ruby>続<rt>つづ</rt></ruby>けた「すみなすものは <ruby>心<rt>こころ</rt></ruby>なりけり」の<ruby>通<rt>とお</rt></ruby>り、皆さんの<ruby>気持<rt>きも</rt></ruby>ち<ruby>次第<rt>しだい</rt></ruby>です。',
-          cn: '高杉晋作临终辞世句“将本无趣的人世间活出趣味来”。愿学生不被灌输厌学情绪，教师能略尽绵力；无论时代如何变迁，一切全凭心态，正如野村望东尼续句“如何安身立命，全在己心”。',
+          cn: '<strong>教务现场：</strong>卧病在床的高杉晋作悟到死期将至，吟咏了辞世之句“将本无趣的人世间活出趣味来”。衷心希望孩子们不要被灌输“学习＝讨厌的事情”的观念，而老师也能略尽绵力。虽然时代在变，但一切都取决于思考方式。正如野村望东尼所续写的“如何安身立命，全在己心”一样，一切取决于大家的心态。',
         },
       ],
       vocab: [
@@ -391,11 +391,11 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<strong><ruby>小説<rt>しょうせつ</rt></ruby>『ことワザリリック』：</strong>「クリスマスなんて<ruby>来<rt>こ</rt></ruby>なければいいのに」と<ruby>願<rt>ねが</rt></ruby>ったら「<ruby>承知<rt>しょうち</rt></ruby>した！」と<ruby>天狗様<rt>てんぐさま</rt></ruby>が<ruby>登場<rt>とうじょう</rt></ruby>！ パパの<ruby>転勤<rt>てんきん</rt></ruby>をなくすよう<ruby>願<rt>ねが</rt></ruby>うつもりが、順番をまちがえてクリスマスの<ruby>消滅<rt>しょうめつ</rt></ruby>を<ruby>願<rt>ねが</rt></ruby>ってしまいサ〜ッと<ruby>血<rt>ち</rt></ruby>の<ruby>気<rt>け</rt></ruby>が<ruby>引<rt>ひ</rt></ruby>いていく。「<ruby>発<rt>はっ</rt></ruby>した<ruby>言葉<rt>ことば</rt></ruby>は<ruby>消<rt>け</rt></ruby>せません」と<ruby>弓<rt>ゆみ</rt></ruby>に<ruby>矢<rt>や</rt></ruby>をつがえ<ruby>放<rt>はな</rt></ruby>った<ruby>天狗様<rt>てんぐさま</rt></ruby>は「アイツは<ruby>得意<rt>とくい</rt></ruby>げな<ruby>顔<rt>かお</rt></ruby>で<ruby>空<rt>そら</rt></ruby>を<ruby>横行闊歩<rt>おうこうかっぽ</rt></ruby>…ブツブツ」。「<ruby>便乗<rt>びんじょう</rt></ruby>してサンタを<ruby>追<rt>お</rt></ruby>い<ruby>出<rt>だ</rt></ruby>したいだけ？」「<ruby>大人<rt>おとな</rt></ruby>げないノ」クリスマス<ruby>自体<rt>じたい</rt></ruby>がなくなるのは<ruby>話<rt>はなし</rt></ruby>が<ruby>別<rt>べつ</rt></ruby>だ！',
-          cn: '主角本想许愿爸爸取消调动免于转学，却误按仪式许下了“圣诞节消失”的愿望，吓得脸色刷白！天狗大人张弓射箭，借机想赶走“在天上横行阔步抢风头”的圣诞老人，众同学纷纷吐槽“趁机公报私仇太幼稚”。',
+          cn: '<strong>小说《ことワザリリック》：</strong>许下“真希望圣诞节不要来就好了”的愿望后，天狗大人应声登场喊道“遵命！”。本来打算许愿取消爸爸的工作调动，结果弄错了顺序，误许了“让圣诞节消失”的愿望，吓得瞬间脸色刷白。说着“说出口的话无法撤回”的天狗大人张弓射箭，嘴里还嘟囔着：“那家伙一脸得意地在天上横行阔步……”“你只是想趁机把圣诞老人赶走吧？”“真不成熟啊！”——至于圣诞节本身消失，那可就另当别论了！',
         },
         {
           jp: '<strong>クッキーレシピ：</strong>①ポリぶくろにはくりき<ruby>粉<rt>こ</rt></ruby>とさとうを<ruby>入<rt>い</rt></ruby>れシャカシャカ♪ ②サラダ<ruby>油<rt>あぶら</rt></ruby>をついかしてモミモミ♪ ③<ruby>生地<rt>きじ</rt></ruby>を16こに分け<ruby>直径<rt>ちょっけい</rt></ruby>2センチに<ruby>丸<rt>まる</rt></ruby>め、<ruby>天板<rt>てんばん</rt></ruby>にならべ170<ruby>度<rt>ど</rt></ruby>に<ruby>予熱<rt>よねつ</rt></ruby>したオーブンで13〜15<ruby>分焼<rt>ぶんや</rt></ruby>く！ ④<ruby>冷<rt>さ</rt></ruby>めて<ruby>粗熱<rt>あらねつ</rt></ruby>がとれたら<ruby>粉<rt>こな</rt></ruby>ざとうをまぶして完成！',
-          cn: '① 低粉与糖入袋摇匀；② 加色拉油揉团；③ 分 16 份搓直径 2cm 圆球，170°C 预热烤 13–15 分钟；④ 晾去余温后裹糖粉即成！',
+          cn: '<strong>饼干食谱：</strong>① 在保鲜袋里放入低筋面粉和糖，哗啦哗啦摇匀♪ ② 加入色拉油揉一揉♪ ③ 把面团分成 16 份并搓成直径 2 厘米的圆球，排列在烤盘上，放进预热至 170 度的烤箱里烤 13〜15 分钟！ ④ 放凉、余温散去后裹上糖粉即大功告成！',
         },
       ],
       vocab: [
@@ -445,11 +445,11 @@ export const DEMO_DOCUMENT: WadokuDocument = {
       paragraphs: [
         {
           jp: '<ruby>北海道<rt>ほっかいどう</rt></ruby>の<ruby>北東部<rt>ほくとうぶ</rt></ruby>、<ruby>海<rt>うみ</rt></ruby>へつきだすようにのびているのが<ruby>知床半島<rt>しれとこはんとう</rt></ruby>です。<ruby>世界自然遺産<rt>せかいしぜんいさん</rt></ruby>に<ruby>登録<rt>とうろく</rt></ruby>されてから2025<ruby>年<rt>ねん</rt></ruby>で20<ruby>年<rt>ねん</rt></ruby>がたちました。<ruby>北半球<rt>きたはんきゅう</rt></ruby>で<ruby>流氷<rt>りゅうひょう</rt></ruby>が<ruby>流<rt>なが</rt></ruby>れつく<ruby>場所<rt>ばしょ</rt></ruby>ではもっとも<ruby>南<rt>みなみ</rt></ruby>だと<ruby>知<rt>し</rt></ruby>られ、<ruby>大量<rt>たいりょう</rt></ruby>のプランクトンをもたらし<ruby>海<rt>うみ</rt></ruby>の<ruby>生<rt>い</rt></ruby>きものを<ruby>育<rt>はぐく</rt></ruby>んでいます。',
-          cn: '北海道东北部的知床半岛入选世界自然遗产已满 20 年，是北半球流冰抵达的最南端，流冰带来大量浮游生物孕育众多海洋生命。',
+          cn: '在北海道东北部，像向大海突出一般延伸着的正是知床半岛。自列入世界自然遗产以来，到 2025 年已经过去了 20 年。这里作为北半球流冰漂抵的最南端而闻名，流冰带来大量浮游生物，孕育着海洋中的众多生命。',
         },
         {
           jp: '「<ruby>海<rt>うみ</rt></ruby>のめぐみ」は<ruby>川<rt>かわ</rt></ruby>や<ruby>森<rt>もり</rt></ruby>へとつながり、<ruby>知床<rt>しれとこ</rt></ruby>ならではの<ruby>豊<rt>ゆた</rt></ruby>かな<ruby>生態系<rt>せいたいけい</rt></ruby>の<ruby>循環<rt>じゅんかん</rt></ruby>が<ruby>見<rt>み</rt></ruby>られます。シマフクロウをはじめ<ruby>絶滅<rt>ぜつめつ</rt></ruby>のおそれがある<ruby>海鳥<rt>うみどり</rt></ruby>やトドなどのほ<ruby>乳類<rt>にゅうるい</rt></ruby>にとっても<ruby>大切<rt>たいせつ</rt></ruby>なすみかです。（<ruby>調査結果<rt>ちょうさけっか</rt></ruby>にもとづき<ruby>勧告<rt>かんこく</rt></ruby>→<ruby>登録決定<rt>とうろくけってい</rt></ruby>）',
-          cn: '“海洋的恩惠”连接至河流与森林，形成知床独有的丰富生态循环，是毛腿渔鸮、濒危海鸟及北海狮的重要栖息地。',
+          cn: '“海洋的恩惠”进一步连接到河流与森林，在这里可以看到知床独有的丰富生态系统循环。对于以毛腿渔鸮为首、面临灭绝风险的海鸟以及北海狮等哺乳动物而言，这里也是十分珍贵的栖息地。（基于调查结果提出劝告 → 决定登录世界遗产）',
         },
       ],
       vocab: [
