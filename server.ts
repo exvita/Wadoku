@@ -389,6 +389,54 @@ function extractJsonObject(raw: string): Record<string, unknown> {
   return JSON.parse(match[0]) as Record<string, unknown>;
 }
 
+function balanceQuizBank(rawBank: unknown): Record<string, unknown> {
+  if (!rawBank || typeof rawBank !== 'object' || Array.isArray(rawBank)) {
+    return {};
+  }
+  const bank: Record<string, unknown> = { ...(rawBank as Record<string, unknown>) };
+  const targetPool: number[] = [];
+
+  const drawTarget = (): number => {
+    if (targetPool.length === 0) {
+      const batch = [0, 1, 2, 3];
+      for (let i = batch.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [batch[i], batch[j]] = [batch[j], batch[i]];
+      }
+      targetPool.push(...batch);
+    }
+    return targetPool.pop() as number;
+  };
+
+  // Shuffle options for A-E (skip F because its explanation references option numbers (1)-(4))
+  for (const key of ['A', 'B', 'C', 'D', 'E']) {
+    const list = bank[key] ?? bank[key.toLowerCase()];
+    if (!Array.isArray(list)) continue;
+    bank[key] = list.map((rawItem) => {
+      if (!rawItem || typeof rawItem !== 'object' || Array.isArray(rawItem)) return rawItem;
+      const item = rawItem as Record<string, unknown>;
+      const opts = Array.isArray(item.o) ? [...item.o] : null;
+      const ans = Number(item.a);
+      const exp = typeof item.e === 'string' ? item.e : '';
+      if (!opts || opts.length !== 4 || !Number.isInteger(ans) || ans < 0 || ans > 3) {
+        return rawItem;
+      }
+      // Guard against explanations that explicitly reference option numbers
+      if (/[（(][1-4１-４][）)]|选项\s*[1-4]|正解\s*[1-4]/.test(exp)) {
+        return rawItem;
+      }
+      const target = drawTarget();
+      if (target !== ans) {
+        const tmp = opts[target];
+        opts[target] = opts[ans];
+        opts[ans] = tmp;
+      }
+      return { ...item, o: opts, a: target };
+    });
+  }
+  return bank;
+}
+
 const app = express();
 app.use(express.json({ limit: '16mb' }));
 
@@ -939,8 +987,8 @@ app.post('/api/analyze', async (req: Request, res: Response) => {
         topVocab: Array.isArray(parsed.topVocab) ? parsed.topVocab : [],
       },
       quiz: {
-        A: parsed.quizA || {},
-        B: parsed.quizB || {},
+        A: balanceQuizBank(parsed.quizA),
+        B: balanceQuizBank(parsed.quizB),
       },
       stats: {
         model: modelLabel,

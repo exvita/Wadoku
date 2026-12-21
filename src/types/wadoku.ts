@@ -45,6 +45,17 @@ export interface TopVocabItem {
   meaning: string;
 }
 
+export interface KnowledgeCardItem {
+  label: string;
+  value: string;
+}
+
+export interface KnowledgeCard {
+  category: string;
+  title: string;
+  items: KnowledgeCardItem[];
+}
+
 export interface WadokuDocument {
   meta: string;
   title: string;
@@ -53,6 +64,7 @@ export interface WadokuDocument {
   sections: WadokuSection[];
   patterns: PatternItem[];
   topVocab: TopVocabItem[];
+  knowledge?: KnowledgeCard[];
 }
 
 export type QuizTypeKey = 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
@@ -89,11 +101,14 @@ export interface AiStats {
 export type PageWidthOption = '780px' | '980px' | '1240px';
 export type ThemeMode = 'light' | 'dark' | 'auto';
 
+export type MainTabKey = 'read' | 'quiz' | 'knowledge';
+
 export interface DisplayPrefs {
   fontSize: number;
   pageWidth: PageWidthOption;
   theme: ThemeMode;
   showRuby: boolean;
+  showCn: boolean;
 }
 
 export interface ServerHealth {

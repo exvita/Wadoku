@@ -2,9 +2,8 @@ Options -Indexes
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /
 
-  # Route backend API endpoints to PHP handlers
+  # Route backend API endpoints to PHP handlers (works in root or subdirectory)
   RewriteRule ^api/health/?$ api/health.php [L,QSA]
   RewriteRule ^api/test-api/?$ api/test-api.php [L,QSA]
   RewriteRule ^api/analyze/?$ api/analyze.php [L,QSA]
@@ -19,7 +18,7 @@ Options -Indexes
   RewriteRule ^ - [L]
 
   # SPA fallback for client routes
-  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !/api/
   RewriteRule ^ index.html [L]
 </IfModule>
 

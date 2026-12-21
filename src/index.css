@@ -141,6 +141,18 @@ rt {
   display: none;
 }
 
+.hide-cn .cn-text {
+  display: none;
+}
+
+.hide-cn .bilingual-pair {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.hide-cn .bilingual-pair .jp-col {
+  padding-right: 0 !important;
+}
+
 .jp-prose {
   font-family: var(--ff-jp);
   line-height: 2.15;

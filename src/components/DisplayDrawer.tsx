@@ -1,4 +1,4 @@
-import { BookOpen, FolderOpen, FolderClosed, Monitor, Moon, Sun, X } from 'lucide-react';
+import { BookOpen, FolderOpen, FolderClosed, Languages, Monitor, Moon, Sun, X } from 'lucide-react';
 import type { DisplayPrefs, PageWidthOption, ThemeMode } from '../types/wadoku';
 
 interface DisplayDrawerProps {
@@ -124,6 +124,19 @@ export function DisplayDrawer({
         >
           <BookOpen className="h-3.5 w-3.5" />
           {prefs.showRuby ? '显示假名注音' : '隐藏假名注音'}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onUpdatePrefs({ showCn: !prefs.showCn })}
+          className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+            prefs.showCn
+              ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent)]'
+              : 'border-[var(--line-strong)] bg-[var(--paper)] text-[var(--ink-muted)]'
+          }`}
+        >
+          <Languages className="h-3.5 w-3.5" />
+          {prefs.showCn ? '显示中文译文' : '隐藏中文译文'}
         </button>
 
         <div className="flex items-center gap-2">

@@ -40,26 +40,42 @@ export function QuizSection({
 
   let viewTotal = 0;
   let viewCorrect = 0;
-  let viewAnswered = 0;
+  let viewWrong = 0;
+  let viewUnanswered = 0;
+  const wrongRecords: Array<{ label: string; chosen: number; correct: number }> = [];
+  const unansweredLabels: string[] = [];
+
   for (const t of visibleTypes) {
     (activeBank[t] || []).forEach((item, idx) => {
       viewTotal++;
       const key = `${bankKey}_${t}_${idx}`;
-      if (userAnswers[key] !== undefined) {
-        viewAnswered++;
-        if (userAnswers[key] === item.a) viewCorrect++;
+      const chosen = userAnswers[key];
+      const qLabel = typeFilter === 'ALL' ? `${t}${idx + 1}` : `第 ${idx + 1} 题`;
+      if (chosen !== undefined) {
+        if (chosen === item.a) {
+          viewCorrect++;
+        } else {
+          viewWrong++;
+          wrongRecords.push({ label: qLabel, chosen: chosen + 1, correct: (Number(item.a) || 0) + 1 });
+        }
+      } else {
+        viewUnanswered++;
+        unansweredLabels.push(qLabel);
       }
     });
   }
 
   let fullCorrect = 0;
+  let fullWrong = 0;
   let fullAnswered = 0;
   for (const t of QUIZ_KEYS) {
     (activeBank[t] || []).forEach((item, idx) => {
       const key = `${bankKey}_${t}_${idx}`;
-      if (userAnswers[key] !== undefined) {
+      const chosen = userAnswers[key];
+      if (chosen !== undefined) {
         fullAnswered++;
-        if (userAnswers[key] === item.a) fullCorrect++;
+        if (chosen === item.a) fullCorrect++;
+        else fullWrong++;
       }
     });
   }
@@ -78,7 +94,7 @@ export function QuizSection({
             A/B 双题库 + C 随机组卷
           </h3>
           <p className="text-[0.86em] text-[var(--ink-muted)]">
-            点击选项作答后，按「自动批改打分」查看得分与错题解析；选择「随机 C」可反复从 A+B 题库中重新随机抽题。
+            点击选项作答后，按「自动批改打分」查看得分、你的作答记录与错题解析；作答进度自动保存在本机。选择「随机 C」可反复从 A+B 题库中重新随机抽题。
           </p>
         </div>
 
@@ -163,18 +179,34 @@ export function QuizSection({
         </div>
 
         {isGraded && (
-          <div className="positive-panel rounded-lg border border-[var(--positive)]/35 bg-[var(--positive-soft)] px-4 py-3 text-[0.9em] leading-relaxed">
+          <div className="positive-panel space-y-2 rounded-lg border border-[var(--positive)]/35 bg-[var(--positive-soft)] px-4 py-3 text-[0.9em] leading-relaxed">
             <div className="font-semibold text-[var(--ink)] tabular-nums">
-              批改结果（题库 {bankKey}）：当前视图答对 {viewCorrect} / {viewTotal} 题（得分 {pct} 分），已作答 {viewAnswered} 题
+              批改结果（题库 {bankKey}）：得分 {pct} 分（共 {viewTotal} 题）
+            </div>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium tabular-nums">
+              <span className="text-[var(--positive)]">✓ 答对 {viewCorrect} 题</span>
+              <span className="text-[var(--vermilion)]">✗ 答错 {viewWrong} 题</span>
+              <span className="text-[var(--amber)]">○ 未作答 {viewUnanswered} 题</span>
               {typeFilter !== 'ALL' && (
                 <span className="font-normal text-[var(--ink-muted)]">
-                  {' '}
-                  · 整套累计已做 {fullAnswered} 题、答对 {fullCorrect} 题
+                  · 整套已做 {fullAnswered} 题（对 {fullCorrect} / 错 {fullWrong}）
                 </span>
               )}
             </div>
-            <p className="mt-1 mb-0 text-xs text-[var(--ink-muted)]">
-              绿色标记正确答案，红色标记错选；下方已自动展开标准答案与解析。
+            {wrongRecords.length > 0 && (
+              <div className="vermilion-panel rounded border border-[var(--vermilion-line)] bg-[var(--vermilion-soft)] px-2.5 py-1.5 text-xs text-[var(--vermilion)] tabular-nums">
+                <strong className="font-semibold">错题记录：</strong>
+                {wrongRecords.map((r) => `${r.label}（选 ${r.chosen} → 正解 ${r.correct}）`).join('、')}
+              </div>
+            )}
+            {unansweredLabels.length > 0 && (
+              <div className="amber-panel rounded border border-[var(--amber-line)] bg-[var(--amber-soft)] px-2.5 py-1.5 text-xs text-[var(--amber)] tabular-nums">
+                <strong className="font-semibold">未作答：</strong>
+                {unansweredLabels.join('、')}
+              </div>
+            )}
+            <p className="m-0 text-xs text-[var(--ink-muted)]">
+              绿色为正解，红色为误选，橙色为未作答；每道题与下方标准答案均保留了你的选择记录。
             </p>
           </div>
         )}
@@ -195,27 +227,65 @@ export function QuizSection({
                 {list.map((item, idx) => {
                   const qKey = `${bankKey}_${typeKey}_${idx}`;
                   const chosen = userAnswers[qKey];
+                  const correctIdx = Number(item.a) || 0;
+                  const isAnswered = chosen !== undefined;
+                  const isCorrect = isAnswered && chosen === correctIdx;
+                  const isWrong = isAnswered && chosen !== correctIdx;
+
+                  let cardBorderCls = 'border-[var(--line)] bg-[var(--paper)]';
+                  if (isGraded) {
+                    if (isWrong) {
+                      cardBorderCls = 'border-[var(--vermilion)]/60 bg-[var(--paper)]';
+                    } else if (!isAnswered) {
+                      cardBorderCls = 'border-dashed border-[var(--amber-line)] bg-[var(--paper)]';
+                    }
+                  }
+
                   return (
                     <div
                       key={qKey}
-                      className="print-avoid-break rounded-lg border border-[var(--line)] bg-[var(--paper)] p-3.5"
+                      className={`print-avoid-break rounded-lg border p-3.5 ${cardBorderCls}`}
                     >
-                      <p className="jp-prose m-0 mb-2.5 text-[0.96em] text-[var(--ink)]">
-                        <strong className="mr-1.5 font-semibold tabular-nums">{idx + 1}.</strong>
-                        {renderRubyText(item.q)}
-                      </p>
+                      <div className="mb-2.5 flex flex-wrap items-start justify-between gap-2">
+                        <p className="jp-prose m-0 min-w-0 flex-1 text-[0.96em] text-[var(--ink)]">
+                          <strong className="mr-1.5 font-semibold tabular-nums">{idx + 1}.</strong>
+                          {renderRubyText(item.q)}
+                        </p>
+                        {isGraded ? (
+                          isCorrect ? (
+                            <span className="shrink-0 whitespace-nowrap rounded border border-[var(--positive)]/30 bg-[var(--positive-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--positive)] tabular-nums">
+                              ✓ 答对 · 已选 {chosen + 1}
+                            </span>
+                          ) : isWrong ? (
+                            <span className="shrink-0 whitespace-nowrap rounded border border-[var(--vermilion-line)] bg-[var(--vermilion-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--vermilion)] tabular-nums">
+                              ✗ 答错 · 已选 {chosen + 1}
+                            </span>
+                          ) : (
+                            <span className="shrink-0 whitespace-nowrap rounded border border-[var(--amber-line)] bg-[var(--amber-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--amber)]">
+                              ○ 未作答
+                            </span>
+                          )
+                        ) : isAnswered ? (
+                          <span className="shrink-0 whitespace-nowrap rounded border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)] tabular-nums">
+                            已选 {chosen + 1}
+                          </span>
+                        ) : null}
+                      </div>
 
                       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                         {(Array.isArray(item.o) ? item.o : []).map((opt, oi) => {
                           let stateCls =
                             'border-[var(--line-strong)] bg-[var(--sheet)] text-[var(--ink)] hover:border-[var(--accent)]';
                           if (isGraded) {
-                            if (oi === item.a) {
+                            if (oi === correctIdx) {
                               stateCls =
                                 'border-[var(--positive)] bg-[var(--positive-soft)] text-[var(--positive)] font-semibold';
                             } else if (chosen === oi) {
                               stateCls =
-                                'border-[var(--vermilion)] bg-[var(--vermilion-soft)] text-[var(--vermilion)]';
+                                'vermilion-panel border-[var(--vermilion)] border-2 bg-[var(--vermilion-soft)] text-[var(--vermilion)] font-semibold';
+                            } else {
+                              stateCls =
+                                'border-[var(--line)] bg-[var(--sheet)] text-[var(--ink-muted)] opacity-75';
                             }
                           } else if (chosen === oi) {
                             stateCls =
@@ -232,24 +302,53 @@ export function QuizSection({
                             >
                               <span className="mr-1.5 tabular-nums font-medium">{oi + 1}.</span>
                               {renderRubyText(opt)}
-                              {isGraded && oi === item.a && (
-                                <span className="ml-1.5 text-xs font-sans">（正解）</span>
+                              {isGraded && oi === correctIdx && (
+                                <span className="ml-1.5 text-xs font-sans">
+                                  {chosen === oi ? '（你的选择 · ✓ 正解）' : '（✓ 正解）'}
+                                </span>
                               )}
-                              {isGraded && chosen === oi && oi !== item.a && (
-                                <span className="ml-1.5 text-xs font-sans">（误选）</span>
+                              {isGraded && chosen === oi && oi !== correctIdx && (
+                                <span className="ml-1.5 text-xs font-sans">（你的选择 · ✗ 误选）</span>
                               )}
                             </button>
                           );
                         })}
                       </div>
 
-                      {isGraded && (
-                        <div className="mt-2.5 rounded border border-[var(--line)] bg-[var(--sheet)] px-3 py-2 text-[0.85em] leading-relaxed text-[var(--ink-muted)]">
-                          <strong className="font-semibold text-[var(--accent)]">
-                            正解 {item.a + 1}：
-                          </strong>
-                          {renderRubyText(item.e)}
+                      {isGraded ? (
+                        <div className="mt-2.5 space-y-1 rounded border border-[var(--line)] bg-[var(--sheet)] px-3 py-2 text-[0.85em] leading-relaxed text-[var(--ink-muted)]">
+                          <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 tabular-nums">
+                            <span>
+                              <strong className="font-semibold text-[var(--positive)]">
+                                正解 {correctIdx + 1}
+                              </strong>
+                            </span>
+                            {isCorrect ? (
+                              <span className="text-[var(--positive)]">你的选择：{chosen + 1}（✓ 正确）</span>
+                            ) : isWrong ? (
+                              <span className="font-semibold text-[var(--vermilion)]">
+                                你的选择：{chosen + 1}（✗ 错误）
+                              </span>
+                            ) : (
+                              <span className="text-[var(--amber)]">你的选择：未作答</span>
+                            )}
+                          </div>
+                          <div>{renderRubyText(item.e)}</div>
                         </div>
+                      ) : (
+                        <details className="study-fold mt-2.5 rounded border border-[var(--line)] bg-[var(--sheet)] px-3 py-1.5 text-[0.84em] text-[var(--ink-muted)]">
+                          <summary className="flex items-center justify-between text-xs font-medium text-[var(--accent)] select-none">
+                            <span>查看本题答案与解析</span>
+                            <ChevronDown className="fold-chevron h-3.5 w-3.5 shrink-0" />
+                          </summary>
+                          <div className="study-fold-content mt-1.5 border-t border-[var(--line)] pt-1.5 leading-relaxed">
+                            <strong className="font-semibold text-[var(--positive)] tabular-nums">
+                              正解 {correctIdx + 1}
+                            </strong>
+                            （<span className="font-jp">{renderRubyText(Array.isArray(item.o) ? item.o[correctIdx] : '')}</span>）：
+                            {renderRubyText(item.e)}
+                          </div>
+                        </details>
                       )}
                     </div>
                   );
@@ -265,21 +364,39 @@ export function QuizSection({
           onToggle={(e) => onToggleAnswerFold((e.currentTarget as HTMLDetailsElement).open)}
         >
           <summary className="flex items-center justify-between py-2 text-[0.9em] font-semibold text-[var(--accent)] select-none">
-            <span>查看当前题型标准答案与解析</span>
+            <span>查看当前题型标准答案与作答记录</span>
             <ChevronDown className="fold-chevron h-4 w-4 shrink-0" />
           </summary>
           <div className="study-fold-content space-y-3 pt-2 text-[0.86em] text-[var(--ink-muted)]">
             {visibleTypes.map((typeKey) => (
               <div key={typeKey} className="space-y-1">
                 <div className="font-semibold text-[var(--ink)]">{QUIZ_TYPE_META[typeKey].full}</div>
-                {(activeBank[typeKey] || []).map((item, idx) => (
-                  <p key={idx} className="m-0 leading-relaxed">
-                    <strong className="tabular-nums text-[var(--ink)]">{idx + 1}.</strong> 答案{' '}
-                    <strong className="tabular-nums text-[var(--positive)]">{(Number(item.a) || 0) + 1}</strong>（
-                    <span className="font-jp">{renderRubyText(Array.isArray(item.o) ? item.o[item.a] : '')}</span>）—{' '}
-                    {renderRubyText(item.e)}
-                  </p>
-                ))}
+                {(activeBank[typeKey] || []).map((item, idx) => {
+                  const qKey = `${bankKey}_${typeKey}_${idx}`;
+                  const chosen = userAnswers[qKey];
+                  const correctIdx = Number(item.a) || 0;
+                  return (
+                    <p key={idx} className="m-0 leading-relaxed">
+                      <strong className="tabular-nums text-[var(--ink)]">{idx + 1}.</strong> 答案{' '}
+                      <strong className="tabular-nums text-[var(--positive)]">{correctIdx + 1}</strong>（
+                      <span className="font-jp">{renderRubyText(Array.isArray(item.o) ? item.o[correctIdx] : '')}</span>）
+                      {chosen !== undefined ? (
+                        chosen === correctIdx ? (
+                          <span className="ml-1.5 text-xs font-medium text-[var(--positive)] tabular-nums">
+                            [已选 {chosen + 1} ✓]
+                          </span>
+                        ) : (
+                          <span className="ml-1.5 text-xs font-semibold text-[var(--vermilion)] tabular-nums">
+                            [已选 {chosen + 1} ✗]
+                          </span>
+                        )
+                      ) : (
+                        <span className="ml-1.5 text-xs text-[var(--ink-subtle)]">[未作答]</span>
+                      )}{' '}
+                      — {renderRubyText(item.e)}
+                    </p>
+                  );
+                })}
               </div>
             ))}
           </div>

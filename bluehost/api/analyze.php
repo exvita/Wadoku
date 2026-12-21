@@ -56,6 +56,55 @@ function extractJsonObject(string $raw): array {
     return $decoded;
 }
 
+function balanceQuizBank(mixed $rawBank): array|stdClass {
+    if (!is_array($rawBank)) {
+        return new stdClass();
+    }
+    $bank = $rawBank;
+    $targetPool = [];
+    $drawTarget = function () use (&$targetPool): int {
+        if (empty($targetPool)) {
+            $batch = [0, 1, 2, 3];
+            shuffle($batch);
+            $targetPool = $batch;
+        }
+        return (int)array_pop($targetPool);
+    };
+
+    // Shuffle options for A-E (skip F because its explanation references option numbers (1)-(4))
+    foreach (['A', 'B', 'C', 'D', 'E'] as $key) {
+        $list = $bank[$key] ?? $bank[strtolower($key)] ?? null;
+        if (!is_array($list)) {
+            continue;
+        }
+        $updated = [];
+        foreach ($list as $item) {
+            if (!is_array($item) || !isset($item['o']) || !is_array($item['o']) || count($item['o']) !== 4) {
+                $updated[] = $item;
+                continue;
+            }
+            $opts = array_values($item['o']);
+            $ans = isset($item['a']) && is_numeric($item['a']) ? (int)$item['a'] : -1;
+            $exp = isset($item['e']) && is_string($item['e']) ? $item['e'] : '';
+            if ($ans < 0 || $ans > 3 || preg_match('/[（(][1-4１-４][）)]|选项\s*[1-4]|正解\s*[1-4]/u', $exp)) {
+                $updated[] = $item;
+                continue;
+            }
+            $target = $drawTarget();
+            if ($target !== $ans) {
+                $tmp = $opts[$target];
+                $opts[$target] = $opts[$ans];
+                $opts[$ans] = $tmp;
+            }
+            $item['o'] = $opts;
+            $item['a'] = $target;
+            $updated[] = $item;
+        }
+        $bank[$key] = $updated;
+    }
+    return $bank;
+}
+
 $SYSTEM_INSTRUCTION = <<<'PROMPT'
 你是「和文精读社｜和読ラボ（WadokuLab）」的资深日语精读编辑。请严格按以下规范与 JSON 字段名，将输入的日语材料（文本或 PDF）整理为中日对照精读与 JLPT 双题库 JSON：
 
@@ -638,8 +687,8 @@ try {
             'topVocab' => is_array($parsed['topVocab'] ?? null) ? $parsed['topVocab'] : [],
         ],
         'quiz' => [
-            'A' => $parsed['quizA'] ?? new stdClass(),
-            'B' => $parsed['quizB'] ?? new stdClass(),
+            'A' => balanceQuizBank($parsed['quizA'] ?? null),
+            'B' => balanceQuizBank($parsed['quizB'] ?? null),
         ],
         'stats' => [
             'model' => $modelLabel,

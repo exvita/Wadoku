@@ -1,6 +1,7 @@
 import type {
   AiStats,
   GrammarItem,
+  KnowledgeCard,
   ParagraphItem,
   PatternItem,
   QuizBank,
@@ -178,6 +179,25 @@ export function normalizeDocument(raw: unknown, fallback: WadokuDocument = DEMO_
     })
     .filter((v): v is TopVocabItem => Boolean(v && (v.word || v.meaning)));
 
+  const rawKnowledge = raw.knowledge;
+  const knowledge: KnowledgeCard[] = asArray(rawKnowledge)
+    .map((card): KnowledgeCard | null => {
+      if (!isRecord(card)) return null;
+      const items = asArray(card.items)
+        .map((it) => {
+          if (!isRecord(it)) return null;
+          const label = asText(it.label ?? it.key ?? it.title).trim();
+          const value = asText(it.value ?? it.desc ?? it.text ?? it.content).trim();
+          return label || value ? { label, value } : null;
+        })
+        .filter((it): it is { label: string; value: string } => Boolean(it));
+      const title = asText(card.title).trim();
+      const category = asText(card.category).trim() || '知识点';
+      if (!title && items.length === 0) return null;
+      return { category, title, items };
+    })
+    .filter((card): card is KnowledgeCard => Boolean(card));
+
   return {
     meta: asText(raw.meta),
     title: asText(raw.title).trim() || '日语精读学习稿',
@@ -186,6 +206,7 @@ export function normalizeDocument(raw: unknown, fallback: WadokuDocument = DEMO_
     sections,
     patterns,
     topVocab,
+    ...(knowledge.length > 0 ? { knowledge } : {}),
   };
 }
 

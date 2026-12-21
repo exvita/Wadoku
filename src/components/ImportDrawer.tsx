@@ -83,7 +83,7 @@ export function ImportDrawer({
     setFetching(true);
     setStatusMsg('正在通过服务端安全抓取网页正文...');
     try {
-      const res = await fetch('/api/fetch-url', {
+      const res = await fetch('./api/fetch-url', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ url: target }),
@@ -116,7 +116,7 @@ export function ImportDrawer({
     );
 
     try {
-      const res = await fetch('/api/analyze', {
+      const res = await fetch('./api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
